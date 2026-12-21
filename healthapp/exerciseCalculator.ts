@@ -1,14 +1,14 @@
 const parse = (args: string[]): number[] => {
   if (args.length < 4) throw new Error('Not enough arguments');
-  const numbers: number[] = []
-  for (let arg of args) {
+  const numbers: number[] = [];
+  for (const arg of args) {
     if (isNaN(Number(arg))) {
       throw new Error('Provided values were not numbers!');
     }
-    numbers.push(+arg)
+    numbers.push(+arg);
   }
-    return numbers
-}
+    return numbers;
+};
 
 interface stats {
   periodLength: number;
@@ -42,13 +42,14 @@ const calculateExercises = (hours: number[], target: number): stats => {
     ratingDescription: desc,
     target,
     average
-  }
-}
+  };
+};
+
 try {
   const args: number[] = parse(process.argv.slice(2));
   console.log(calculateExercises([...args].slice(1), args[0]));
 } catch (error: unknown) {
-  let errorMessage = 'Something bad happened.'
+  let errorMessage = 'Something bad happened.';
   if (error instanceof Error) {
     errorMessage += ' Error: ' + error.message;
   }

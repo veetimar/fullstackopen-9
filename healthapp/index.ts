@@ -16,8 +16,8 @@ app.get('/bmi', (req, res) => {
   }
 
   const result: string = calculateBmi(Number(height), Number(weight));
-  res.json({ weight, height, bmi: result })
-})
+  res.json({ weight, height, bmi: result });
+});
 
 const PORT = 3003;
 
