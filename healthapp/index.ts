@@ -11,14 +11,14 @@ app.get('/hello', (_req, res) => {
 });
 
 app.get('/bmi', (req, res) => {
-  const weight = req.query.weight;
-  const height = req.query.height;
+  const weight = Number(req.query.weight);
+  const height = Number(req.query.height);
   
-  if (isNaN(Number(weight)) || isNaN(Number(height))) {
-    return res.json({ error: "malformatted parameters" });
+  if (isNaN(weight) || isNaN(height)) {
+    return res.status(400).json({ error: "malformatted parameters" });
   }
 
-  const result: string = calculateBmi(Number(height), Number(weight));
+  const result: string = calculateBmi(height, weight);
   return res.json({ weight, height, bmi: result });
 });
 
@@ -27,10 +27,10 @@ app.post('/exercises', (req, res) => {
   const { target, daily_exercises } = req.body;
 
   if (!target || !daily_exercises) {
-    return res.json({ error: "parameters missing" });
+    return res.status(400).json({ error: "parameters missing" });
   }
   if (isNaN(Number(target))) {
-    return res.json({ error: "malformatted parameters" });
+    return res.status(400).json({ error: "malformatted parameters" });
   }
   for (const hour of daily_exercises) {
     if (isNaN(Number(hour))) {
@@ -42,7 +42,7 @@ app.post('/exercises', (req, res) => {
   return res.json(result);
 });
 
-const PORT = 3003;
+const PORT = 3000;
 
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
