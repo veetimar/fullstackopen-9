@@ -20,7 +20,7 @@ interface stats {
   average: number;
 }
 
-const calculateExercises = (hours: number[], target: number): stats => {
+export const calculateExercises = (hours: number[], target: number): stats => {
   const average = hours.reduce((sum, x) => sum + x, 0) / hours.length;
   let rating;
   let desc;
@@ -45,13 +45,15 @@ const calculateExercises = (hours: number[], target: number): stats => {
   };
 };
 
-try {
-  const args: number[] = parse(process.argv.slice(2));
-  console.log(calculateExercises([...args].slice(1), args[0]));
-} catch (error: unknown) {
-  let errorMessage = 'Something bad happened.';
-  if (error instanceof Error) {
-    errorMessage += ' Error: ' + error.message;
+if (process.argv[1] === import.meta.filename) {
+  try {
+    const args: number[] = parse(process.argv.slice(2));
+    console.log(calculateExercises([...args].slice(1), args[0]));
+  } catch (error: unknown) {
+    let errorMessage = 'Something bad happened.';
+    if (error instanceof Error) {
+      errorMessage += ' Error: ' + error.message;
+    }
+    console.log(errorMessage);
   }
-  console.log(errorMessage);
 }
