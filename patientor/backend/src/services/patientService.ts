@@ -1,5 +1,6 @@
+import {v1 as uuid} from 'uuid';
 import data from '../../data/patients.ts';
-import type { NonSensitivePatient } from '../types.ts';
+import type { NewPatient, NonSensitivePatient, Patient } from '../types.ts';
 
 const getEntries = (): NonSensitivePatient[] => {
   return data.map(({ id, name, dateOfBirth, gender, occupation }) => ({
@@ -11,8 +12,13 @@ const getEntries = (): NonSensitivePatient[] => {
   }));
 };
 
-const addEntry = () => {
-  return null;
+const addEntry = (newPatient: NewPatient): Patient => {
+  const patient: Patient = {
+    id: uuid(),
+    ...newPatient,
+  };
+  data.push(patient);
+  return patient;
 };
 
 export default {
