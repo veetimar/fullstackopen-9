@@ -1,4 +1,4 @@
-import express, { type Response} from 'express';
+import express, { type Response } from 'express';
 import diagnosisService from '../services/diagnosisService.ts';
 import type { Diagnosis } from '../types.ts';
 
